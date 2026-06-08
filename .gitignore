@@ -35,3 +35,13 @@ out/
 
 ### VS Code ###
 .vscode/
+
+*.class
+*.jar
+*.war
+*.log
+.DS_Store
+*~
+*.swp
+
+!gradle/wrapper/gradle-wrapper.jar
