@@ -1,10 +1,10 @@
 package com.piggy.bank.model;
 
-import java.time.Instant;
+import java.time.OffsetDateTime;
 
 public class Transacao {
 	private Number valor;
-	private Instant dataHora;
+	private OffsetDateTime dataHora;
 
 	public Number getValor() {
 		return valor;
@@ -13,14 +13,14 @@ public class Transacao {
 		this.valor = valor;
 	}
 
-	public Instant getDataHora() {
+	public OffsetDateTime getDataHora() {
 		return dataHora;
 	}
-	public void setDataHora(Instant dataHora) {
+	public void setDataHora(OffsetDateTime dataHora) {
 		this.dataHora = dataHora;
 	}
 
-	public Transacao(Number valor, Instant dataHora) {
+	public Transacao(Number valor, OffsetDateTime dataHora) {
 		this.valor = valor;
 		this.dataHora = dataHora;
 	}

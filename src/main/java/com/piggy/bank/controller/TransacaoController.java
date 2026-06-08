@@ -8,7 +8,7 @@ import com.piggy.bank.service.TransacaoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import java.time.Instant;
+import java.time.OffsetDateTime;
 
 @RestController
 @RequestMapping("/transacao")
@@ -26,7 +26,7 @@ public class TransacaoController {
 		}
 
 		if (transacao.getValor().doubleValue() <= 0
-				|| transacao.getDataHora().isAfter(Instant.now())) {
+				|| transacao.getDataHora().isAfter(OffsetDateTime.now())) {
 			return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
 		}
 
