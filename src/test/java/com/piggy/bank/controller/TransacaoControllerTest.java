@@ -32,20 +32,20 @@ class TransacaoControllerTest {
   }
 
   @Test
-  void create_withNullValor_shouldReturn400() throws Exception {
+  void create_withNullValor_shouldReturn422() throws Exception {
     mockMvc.perform(post("/transacao")
         .contentType(MediaType.APPLICATION_JSON)
         .content("{\"dataHora\":\"2020-08-07T12:34:56.789-03:00\"}"))
-        .andExpect(status().isBadRequest())
+        .andExpect(status().isUnprocessableContent())
         .andExpect(content().string(""));
   }
 
   @Test
-  void create_withNullDataHora_shouldReturn400() throws Exception {
+  void create_withNullDataHora_shouldReturn422() throws Exception {
     mockMvc.perform(post("/transacao")
         .contentType(MediaType.APPLICATION_JSON)
         .content("{\"valor\":100.0}"))
-        .andExpect(status().isBadRequest())
+        .andExpect(status().isUnprocessableContent())
         .andExpect(content().string(""));
   }
 

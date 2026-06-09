@@ -31,12 +31,12 @@ public class TransacaoController {
    *
    * @param transacao the transaction to create
    * @return {@code 201 Created} if successful,
-   *         {@code 400 Bad Request} if valor or dataHora is null
+   *         {@code 422 Unprocessable Content} if valor or dataHora is null
    */
   @PostMapping
   public ResponseEntity<Void> create(@RequestBody Transacao transacao) {
     if (transacao.getValor() == null || transacao.getDataHora() == null) {
-      return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+      return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
     }
 
     transacaoService.add(transacao);
