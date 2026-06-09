@@ -25,7 +25,7 @@ public class TransacaoService {
       throw new InvalidTransactionException("valor must be greater or equal than 0");
     }
     if (transaction.getDataHora().isAfter(OffsetDateTime.now())) {
-      throw new InvalidTransactionException("dataHora must not be in the past");
+      throw new InvalidTransactionException("dataHora must not be in the future");
     }
     transacoes.add(transaction);
   }
