@@ -1,7 +1,9 @@
 package com.piggy.bank.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import com.piggy.bank.exception.InvalidTransactionException;
 import com.piggy.bank.model.Transacao;
 import java.time.OffsetDateTime;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,6 +16,38 @@ class TransacaoServiceTest {
   @BeforeEach
   void setUp() {
     service = new TransacaoService();
+  }
+
+  private OffsetDateTime past() {
+    return OffsetDateTime.now().minusDays(1);
+  }
+
+  @Test
+  void add_withNegativeValor_shouldThrow() {
+    assertThrows(InvalidTransactionException.class,
+        () -> service.add(new Transacao(-50.0, past())));
+  }
+
+  @Test
+  void add_withFutureDataHora_shouldThrow() {
+    assertThrows(InvalidTransactionException.class,
+        () -> service.add(new Transacao(100.0, OffsetDateTime.now().plusDays(1))));
+  }
+
+  @Test
+  void add_withValorZero_shouldAddToStorage() {
+    service.add(new Transacao(0.0, OffsetDateTime.now()));
+    var stats = service.getEstatistica();
+    assertEquals(1, stats.getCount());
+    assertEquals(0.0, stats.getSum());
+  }
+
+  @Test
+  void add_withValidTransaction_shouldAddToStorage() {
+    service.add(new Transacao(100.0, OffsetDateTime.now()));
+    var stats = service.getEstatistica();
+    assertEquals(1, stats.getCount());
+    assertEquals(100.0, stats.getSum());
   }
 
   @Test
@@ -43,7 +77,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void getEstatistica_withSubsequentTransactions_shouldUpdateAggregates() {    
+  void getEstatistica_withSubsequentTransactions_shouldUpdateAggregates() {
     service.add(new Transacao(10.0, OffsetDateTime.now()));
     var stats1 = service.getEstatistica();
     

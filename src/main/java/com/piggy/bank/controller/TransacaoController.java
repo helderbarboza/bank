@@ -2,7 +2,6 @@ package com.piggy.bank.controller;
 
 import com.piggy.bank.model.Transacao;
 import com.piggy.bank.service.TransacaoService;
-import java.time.OffsetDateTime;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,22 +27,16 @@ public class TransacaoController {
   }
 
   /**
-   * Creates a new transaction after validating its data.
+   * Creates a new transaction after basic structural validation.
    *
    * @param transacao the transaction to create
    * @return {@code 201 Created} if successful,
-   *         {@code 400 Bad Request} if valor or dataHora is null,
-   *         {@code 422 Unprocessable Content} if valor <= 0 or dataHora is in the future
+   *         {@code 400 Bad Request} if valor or dataHora is null
    */
   @PostMapping
   public ResponseEntity<Void> create(@RequestBody Transacao transacao) {
     if (transacao.getValor() == null || transacao.getDataHora() == null) {
       return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
-    }
-
-    if (transacao.getValor().doubleValue() <= 0
-        || transacao.getDataHora().isAfter(OffsetDateTime.now())) {
-      return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
     }
 
     transacaoService.add(transacao);
@@ -52,7 +45,7 @@ public class TransacaoController {
   
   /**
    * Clear all transactions.
-   * 
+   *
    * @return {@code 200 OK}
    */
   @DeleteMapping

@@ -50,15 +50,6 @@ class TransacaoControllerTest {
   }
 
   @Test
-  void create_withValorZero_shouldReturn422() throws Exception {
-    mockMvc.perform(post("/transacao")
-        .contentType(MediaType.APPLICATION_JSON)
-        .content("{\"valor\":0,\"dataHora\":\"2020-08-07T12:34:56.789-03:00\"}"))
-        .andExpect(status().isUnprocessableContent())
-        .andExpect(content().string(""));
-  }
-
-  @Test
   void create_withNegativeValor_shouldReturn422() throws Exception {
     mockMvc.perform(post("/transacao")
         .contentType(MediaType.APPLICATION_JSON)

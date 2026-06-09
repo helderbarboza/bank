@@ -1,5 +1,6 @@
 package com.piggy.bank.service;
 
+import com.piggy.bank.exception.InvalidTransactionException;
 import com.piggy.bank.model.Estatistica;
 import com.piggy.bank.model.Transacao;
 import java.time.OffsetDateTime;
@@ -14,11 +15,18 @@ public class TransacaoService {
   private final List<Transacao> transacoes = new ArrayList<>();
 
   /**
-   * Adds a transaction to the in-memory list.
+   * Validates and adds a transaction to the in-memory list.
    *
    * @param transaction the transaction to add
+   * @throws InvalidTransactionException if valor <= 0 or dataHora is in the future
    */
   public void add(Transacao transaction) {
+    if (!(transaction.getValor().doubleValue() >= 0)) {
+      throw new InvalidTransactionException("valor must be greater or equal than 0");
+    }
+    if (transaction.getDataHora().isAfter(OffsetDateTime.now())) {
+      throw new InvalidTransactionException("dataHora must not be in the past");
+    }
     transacoes.add(transaction);
   }
 

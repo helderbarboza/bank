@@ -23,6 +23,12 @@ public class Transacao {
     this.dataHora = dataHora;
   }
 
+  /**
+   * Creates a new transaction.
+   *
+   * @param valor the transaction amount
+   * @param dataHora the transaction timestamp
+   */
   public Transacao(Number valor, OffsetDateTime dataHora) {
     this.valor = valor;
     this.dataHora = dataHora;

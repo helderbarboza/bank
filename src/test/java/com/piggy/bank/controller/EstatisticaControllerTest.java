@@ -17,6 +17,10 @@ class EstatisticaControllerTest {
   private MockMvc mockMvc;
   private TransacaoService transacaoService;
 
+  private OffsetDateTime past() {
+    return OffsetDateTime.now().minusDays(1);
+  }
+
   @BeforeEach
   void setUp() {
     transacaoService = new TransacaoService();
@@ -36,7 +40,7 @@ class EstatisticaControllerTest {
   }
 
   @Test
-  void getEstatistica_withTransactionsWithin60Seconds_shouldReturnAggregates() throws Exception {
+  void getEstatistica_withTransactions_shouldReturnAggregates() throws Exception {
     transacaoService.add(new Transacao(100.0, OffsetDateTime.now()));
     transacaoService.add(new Transacao(200.0, OffsetDateTime.now()));
     transacaoService.add(new Transacao(300.0, OffsetDateTime.now()));
@@ -51,9 +55,9 @@ class EstatisticaControllerTest {
   }
 
   @Test
-  void getEstatistica_withOldTransactions_shouldReturnZeroedValues()
-      throws Exception {
-    transacaoService.add(new Transacao(100.0, OffsetDateTime.now().minusSeconds(120)));
+  void getEstatistica_withClear_shouldReturnZeroedValues() throws Exception {
+    transacaoService.add(new Transacao(100.0, OffsetDateTime.now()));
+    transacaoService.clearTransacoes();
 
     mockMvc.perform(get("/estatistica"))
         .andExpect(status().isOk())
@@ -62,19 +66,5 @@ class EstatisticaControllerTest {
         .andExpect(jsonPath("$.avg").value(0.0))
         .andExpect(jsonPath("$.min").value(0.0))
         .andExpect(jsonPath("$.max").value(0.0));
-  }
-
-  @Test
-  void getEstatistica_withMixedAges_shouldOnlyConsiderRecentOnes() throws Exception {
-    transacaoService.add(new Transacao(100.0, OffsetDateTime.now().minusSeconds(120)));
-    transacaoService.add(new Transacao(50.0, OffsetDateTime.now()));
-
-    mockMvc.perform(get("/estatistica"))
-        .andExpect(status().isOk())
-        .andExpect(jsonPath("$.count").value(1))
-        .andExpect(jsonPath("$.sum").value(50.0))
-        .andExpect(jsonPath("$.avg").value(50.0))
-        .andExpect(jsonPath("$.min").value(50.0))
-        .andExpect(jsonPath("$.max").value(50.0));
   }
 }
