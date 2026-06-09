@@ -13,8 +13,11 @@ public class TransacaoService {
   public void add(Transacao transaction) {
     transacoes.add(transaction);
   }
-  
-  public List<Transacao> getTransacoes() {
-    return new ArrayList<>(transacoes);
+
+  /**
+   * Clears all stored transactions from the list.
+   */
+  public void clearTransacoes() {
+    transacoes.clear();
   }
 }

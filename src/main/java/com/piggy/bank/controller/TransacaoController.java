@@ -3,8 +3,10 @@ package com.piggy.bank.controller;
 import com.piggy.bank.model.Transacao;
 import com.piggy.bank.service.TransacaoService;
 import java.time.OffsetDateTime;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,5 +48,16 @@ public class TransacaoController {
 
     transacaoService.add(transacao);
     return ResponseEntity.status(HttpStatus.CREATED).build();
+  }
+  
+  /**
+   * Clear all transactions.
+   * 
+   * @return {@code 200 OK}
+   */
+  @DeleteMapping
+  public ResponseEntity<List<Transacao>> clear() {
+    this.transacaoService.clearTransacoes();
+    return ResponseEntity.status(HttpStatus.OK).build();
   }
 }

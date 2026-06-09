@@ -1,5 +1,6 @@
 package com.piggy.bank.controller;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -72,6 +73,13 @@ class TransacaoControllerTest {
         .contentType(MediaType.APPLICATION_JSON)
         .content("{\"valor\":100.0,\"dataHora\":\"2030-01-15T14:30:00Z\"}"))
         .andExpect(status().isUnprocessableContent())
+        .andExpect(content().string(""));
+  }
+
+  @Test
+  void clear_shouldReturn200() throws Exception {
+    mockMvc.perform(delete("/transacao"))
+        .andExpect(status().isOk())
         .andExpect(content().string(""));
   }
 }
