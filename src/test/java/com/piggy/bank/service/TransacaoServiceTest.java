@@ -80,6 +80,10 @@ class TransacaoServiceTest {
     var stats = service.getEstatistica();
 
     assertEquals(0, stats.getCount());
+    assertEquals(0.0, stats.getSum());
+    assertEquals(0.0, stats.getAvg());
+    assertEquals(0.0, stats.getMin());
+    assertEquals(0.0, stats.getMax());
   }
 
   @Test
