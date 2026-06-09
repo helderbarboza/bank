@@ -17,10 +17,6 @@ class EstatisticaControllerTest {
   private MockMvc mockMvc;
   private TransacaoService transacaoService;
 
-  private OffsetDateTime past() {
-    return OffsetDateTime.now().minusDays(1);
-  }
-
   @BeforeEach
   void setUp() {
     transacaoService = new TransacaoService();
