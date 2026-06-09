@@ -10,6 +10,11 @@ import org.springframework.stereotype.Service;
 public class TransacaoService {
   private final List<Transacao> transacoes = new ArrayList<>();
 
+  /**
+   * Adds a transaction to the in-memory list.
+   *
+   * @param transaction the transaction to add
+   */
   public void add(Transacao transaction) {
     transacoes.add(transaction);
   }
