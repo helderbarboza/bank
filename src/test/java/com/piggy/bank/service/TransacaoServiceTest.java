@@ -31,7 +31,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void add_withValorZero_shouldAddToStorage() {
+  void add_withValorZero_shouldBeAccepted() {
     service.add(new Transacao(0.0, OffsetDateTime.now()));
     var stats = service.getEstatistica();
 
@@ -40,7 +40,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void add_withValidTransaction_shouldAddToStorage() {
+  void add_withValidTransaction_shouldBeStored() {
     service.add(new Transacao(100.0, OffsetDateTime.now()));
     var stats = service.getEstatistica();
 
@@ -49,7 +49,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void getEstatistica_withMultipleTransactions_shouldReturnCorrectAggregates() {
+  void getEstatistica_withMultipleTransactions_shouldReturnFullAggregates() {
     service.add(new Transacao(100.0, OffsetDateTime.now()));
     service.add(new Transacao(200.0, OffsetDateTime.now()));
     service.add(new Transacao(300.0, OffsetDateTime.now()));
@@ -63,7 +63,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void getEstatistica_withBothRecentAndOldTransactions_shouldReturnAggregatesIgnoringOld() {
+  void getEstatistica_withOldTransactions_shouldExcludeThem() {
     service.add(new Transacao(100.0, OffsetDateTime.now()));
     var statsBefore = service.getEstatistica();
 
@@ -83,7 +83,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void getEstatistica_withSubsequentTransactions_shouldUpdateAggregates() {
+  void getEstatistica_withSequentialAdditions_shouldUpdateAggregates() {
     service.add(new Transacao(10.0, OffsetDateTime.now()));
     var stats1 = service.getEstatistica();
 
@@ -101,7 +101,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void clearTransacoes_withNoTransactions_shouldMakeGetEstatisticaReturnZeroedAggregates() {
+  void clearTransacoes_withNoTransactions_shouldBeIdempotent() {
     var statsBefore = service.getEstatistica();
 
     assertEquals(0, statsBefore.getCount());
@@ -113,7 +113,7 @@ class TransacaoServiceTest {
   }
 
   @Test
-  void getEstatistica_withRecentClearedTransactions_shouldReturnCorrectAggregates() {
+  void clearTransacoes_shouldResetStateAndAllowNewTransactions() {
     service.add(new Transacao(10.0, OffsetDateTime.now()));
     var stats1 = service.getEstatistica();
 
