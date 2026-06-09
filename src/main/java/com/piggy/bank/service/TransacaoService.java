@@ -1,7 +1,10 @@
 package com.piggy.bank.service;
 
+import com.piggy.bank.model.Estatistica;
 import com.piggy.bank.model.Transacao;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.DoubleSummaryStatistics;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
@@ -24,5 +27,31 @@ public class TransacaoService {
    */
   public void clearTransacoes() {
     transacoes.clear();
+  }
+
+  /**
+   * Computes statistics for transactions within the last 60 seconds.
+   *
+   * @return aggregated statistics
+   */
+  public Estatistica getEstatistica() {
+    OffsetDateTime cutoff = OffsetDateTime.now().minusSeconds(60);
+
+    DoubleSummaryStatistics stats = transacoes.stream()
+        .filter(t -> t.getDataHora().isAfter(cutoff))
+        .mapToDouble(t -> t.getValor().doubleValue())
+        .summaryStatistics();
+
+    long count = stats.getCount();
+    if (count == 0) {
+      return new Estatistica(0, 0.0, 0.0, 0.0, 0.0);
+    }
+
+    double sum = stats.getSum();
+    double min = stats.getMin();
+    double max = stats.getMax();
+    double avg = stats.getAverage();
+
+    return new Estatistica(count, sum, avg, min, max);
   }
 }
