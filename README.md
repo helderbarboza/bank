@@ -68,7 +68,7 @@ graph TD
 
 ### API Documentation
 
-Swagger UI is available at `/swagger-ui.html` when the application is running.
+Swagger UI is available at http://localhost:8080/swagger-ui.html when the application is running.
 
 ## Getting Started
 
