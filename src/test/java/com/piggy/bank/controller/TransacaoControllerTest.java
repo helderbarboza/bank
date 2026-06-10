@@ -79,6 +79,17 @@ class TransacaoControllerTest {
   }
 
   @Test
+  void create_withoutBody_shouldReturn400() throws Exception {
+    mockMvc.perform(post("/transacao")
+        .contentType(MediaType.APPLICATION_JSON)
+        .content(""))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.status").value(400))
+        .andExpect(jsonPath("$.title").value("Bad request"))
+        .andExpect(jsonPath("$.detail").value("Request body is missing or unreadable"));
+  }
+
+  @Test
   void clear_shouldReturn200() throws Exception {
     mockMvc.perform(delete("/transacao"))
         .andExpect(status().isOk())
