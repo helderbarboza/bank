@@ -3,8 +3,10 @@ package com.piggy.bank.controller;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.piggy.bank.exception.GlobalExceptionHandler;
 import com.piggy.bank.service.TransacaoService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,6 +21,7 @@ class TransacaoControllerTest {
   @BeforeEach
   void setUp() {
     mockMvc = MockMvcBuilders.standaloneSetup(new TransacaoController(new TransacaoService()))
+        .setControllerAdvice(new GlobalExceptionHandler())
         .build();
   }
 
@@ -37,7 +40,9 @@ class TransacaoControllerTest {
         .contentType(MediaType.APPLICATION_JSON)
         .content("{\"dataHora\":\"2020-08-07T12:34:56.789-03:00\"}"))
         .andExpect(status().isUnprocessableContent())
-        .andExpect(content().string(""));
+        .andExpect(jsonPath("$.status").value(422))
+        .andExpect(jsonPath("$.title").value("Validation Error"))
+        .andExpect(jsonPath("$.detail").value("valor must not be null"));
   }
 
   @Test
@@ -46,7 +51,9 @@ class TransacaoControllerTest {
         .contentType(MediaType.APPLICATION_JSON)
         .content("{\"valor\":100.0}"))
         .andExpect(status().isUnprocessableContent())
-        .andExpect(content().string(""));
+        .andExpect(jsonPath("$.status").value(422))
+        .andExpect(jsonPath("$.title").value("Validation Error"))
+        .andExpect(jsonPath("$.detail").value("dataHora must not be null"));
   }
 
   @Test
@@ -55,7 +62,9 @@ class TransacaoControllerTest {
         .contentType(MediaType.APPLICATION_JSON)
         .content("{\"valor\":-50.0,\"dataHora\":\"2020-08-07T12:34:56.789-03:00\"}"))
         .andExpect(status().isUnprocessableContent())
-        .andExpect(content().string(""));
+        .andExpect(jsonPath("$.status").value(422))
+        .andExpect(jsonPath("$.title").value("Validation Error"))
+        .andExpect(jsonPath("$.detail").value("valor must be greater or equal than 0"));
   }
 
   @Test
@@ -64,7 +73,9 @@ class TransacaoControllerTest {
         .contentType(MediaType.APPLICATION_JSON)
         .content("{\"valor\":100.0,\"dataHora\":\"2030-01-15T14:30:00Z\"}"))
         .andExpect(status().isUnprocessableContent())
-        .andExpect(content().string(""));
+        .andExpect(jsonPath("$.status").value(422))
+        .andExpect(jsonPath("$.title").value("Validation Error"))
+        .andExpect(jsonPath("$.detail").value("dataHora must not be in the future"));
   }
 
   @Test

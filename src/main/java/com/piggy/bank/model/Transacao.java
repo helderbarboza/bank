@@ -1,17 +1,26 @@
 package com.piggy.bank.model;
 
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
 /** A bank transaction. */
 public class Transacao {
-  private Number valor;
+  @NotNull(message = "valor must not be null")
+  @DecimalMin(value = "0.00", message = "valor must be greater or equal than 0")
+  private BigDecimal valor;
+
+  @NotNull(message = "dataHora must not be null")
+  @PastOrPresent(message = "dataHora must not be in the future")
   private OffsetDateTime dataHora;
 
-  public Number getValor() {
+  public BigDecimal getValor() {
     return valor;
   }
 
-  public void setValor(Number valor) {
+  public void setValor(BigDecimal valor) {
     this.valor = valor;
   }
 
@@ -29,7 +38,7 @@ public class Transacao {
    * @param valor the transaction amount
    * @param dataHora the transaction timestamp
    */
-  public Transacao(Number valor, OffsetDateTime dataHora) {
+  public Transacao(BigDecimal valor, OffsetDateTime dataHora) {
     this.valor = valor;
     this.dataHora = dataHora;
   }

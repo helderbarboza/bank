@@ -2,6 +2,7 @@ package com.piggy.bank.controller;
 
 import com.piggy.bank.model.Transacao;
 import com.piggy.bank.service.TransacaoService;
+import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,22 +28,18 @@ public class TransacaoController {
   }
 
   /**
-   * Creates a new transaction after basic structural validation.
+   * Creates a new transaction.
    *
    * @param transacao the transaction to create
    * @return {@code 201 Created} if successful,
-   *         {@code 422 Unprocessable Content} if valor or dataHora is null
+   *         {@code 422 Unprocessable Content} if validation fails
    */
   @PostMapping
-  public ResponseEntity<Void> create(@RequestBody Transacao transacao) {
-    if (transacao.getValor() == null || transacao.getDataHora() == null) {
-      return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).build();
-    }
-
+  public ResponseEntity<Void> create(@Valid @RequestBody Transacao transacao) {
     transacaoService.add(transacao);
     return ResponseEntity.status(HttpStatus.CREATED).build();
   }
-  
+
   /**
    * Clear all transactions.
    *

@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.piggy.bank.model.Transacao;
 import com.piggy.bank.service.TransacaoService;
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -37,9 +38,9 @@ class EstatisticaControllerTest {
 
   @Test
   void getEstatistica_withTransactions_shouldReturnAggregates() throws Exception {
-    transacaoService.add(new Transacao(100.0, OffsetDateTime.now()));
-    transacaoService.add(new Transacao(200.0, OffsetDateTime.now()));
-    transacaoService.add(new Transacao(300.0, OffsetDateTime.now()));
+    transacaoService.add(new Transacao(BigDecimal.valueOf(100.0), OffsetDateTime.now()));
+    transacaoService.add(new Transacao(BigDecimal.valueOf(200.0), OffsetDateTime.now()));
+    transacaoService.add(new Transacao(BigDecimal.valueOf(300.0), OffsetDateTime.now()));
 
     mockMvc.perform(get("/estatistica"))
         .andExpect(status().isOk())
@@ -52,7 +53,7 @@ class EstatisticaControllerTest {
 
   @Test
   void getEstatistica_withClear_shouldReturnZeroedValues() throws Exception {
-    transacaoService.add(new Transacao(100.0, OffsetDateTime.now()));
+    transacaoService.add(new Transacao(BigDecimal.valueOf(100.0), OffsetDateTime.now()));
     transacaoService.clearTransacoes();
 
     mockMvc.perform(get("/estatistica"))
