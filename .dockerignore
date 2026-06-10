@@ -1,0 +1,10 @@
+.git/
+.gitattributes
+.gitignore
+.gradle/
+build/
+.vscode/
+gradlew.bat
+HELP.md
+foo.http
+.tool-versions

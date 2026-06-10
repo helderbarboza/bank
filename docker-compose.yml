@@ -1,0 +1,6 @@
+services:
+  bank:
+    build: .
+    container_name: piggy-bank
+    ports:
+      - "8080:8080"
