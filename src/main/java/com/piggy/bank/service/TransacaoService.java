@@ -6,11 +6,15 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.DoubleSummaryStatistics;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /** Service to handle transaction related operations. */
 @Service
 public class TransacaoService {
+  private static final Logger log = LoggerFactory.getLogger(TransacaoService.class);
+
   private final List<Transacao> transacoes = new ArrayList<>();
 
   /**
@@ -20,13 +24,17 @@ public class TransacaoService {
    */
   public void add(Transacao transaction) {
     transacoes.add(transaction);
+    log.info("Transacao stored: valor={}, dataHora={}",
+        transaction.getValor(), transaction.getDataHora());
   }
 
   /**
    * Clears all stored transactions from the list.
    */
   public void clearTransacoes() {
+    int size = transacoes.size();
     transacoes.clear();
+    log.info("Transacoes cleared: {} transactions removed", size);
   }
 
   /**
@@ -44,6 +52,7 @@ public class TransacaoService {
 
     long count = stats.getCount();
     if (count == 0) {
+      log.info("Estatistica computed: 0 transactions in window");
       return new Estatistica(0, 0.0, 0.0, 0.0, 0.0);
     }
 
@@ -52,6 +61,8 @@ public class TransacaoService {
     double max = stats.getMax();
     double avg = stats.getAverage();
 
+    log.info("Estatistica computed: count={}, sum={}, avg={}, min={}, max={}",
+        count, sum, avg, min, max);
     return new Estatistica(count, sum, avg, min, max);
   }
 }

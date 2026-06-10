@@ -6,6 +6,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,6 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/transacao")
 public class TransacaoController {
+  private static final Logger log = LoggerFactory.getLogger(TransacaoController.class);
+
   private final TransacaoService transacaoService;
 
   /**
@@ -45,6 +49,8 @@ public class TransacaoController {
   @PostMapping
   public ResponseEntity<Void> create(@Valid @RequestBody Transacao transacao) {
     transacaoService.add(transacao);
+    log.info("Transacao created: valor={}, dataHora={}",
+        transacao.getValor(), transacao.getDataHora());
     return ResponseEntity.status(HttpStatus.CREATED).build();
   }
 
@@ -60,6 +66,7 @@ public class TransacaoController {
   @DeleteMapping
   public ResponseEntity<List<Transacao>> clear() {
     this.transacaoService.clearTransacoes();
+    log.info("All transacoes cleared");
     return ResponseEntity.status(HttpStatus.OK).build();
   }
 }
