@@ -2,6 +2,8 @@ package com.piggy.bank.controller;
 
 import com.piggy.bank.model.Transacao;
 import com.piggy.bank.service.TransacaoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -34,6 +36,12 @@ public class TransacaoController {
    * @return {@code 201 Created} if successful,
    *         {@code 422 Unprocessable Content} if validation fails
    */
+  @Operation(summary = "Create a new transaction",
+      responses = {
+        @ApiResponse(responseCode = "201", description = "Transaction created"),
+        @ApiResponse(responseCode = "400", description = "Request body is missing or unreadable"),
+        @ApiResponse(responseCode = "422", description = "Validation error")
+      })
   @PostMapping
   public ResponseEntity<Void> create(@Valid @RequestBody Transacao transacao) {
     transacaoService.add(transacao);
@@ -45,6 +53,10 @@ public class TransacaoController {
    *
    * @return {@code 200 OK}
    */
+  @Operation(summary = "Delete all transactions",
+      responses = {
+        @ApiResponse(responseCode = "200", description = "All transactions cleared")
+      })
   @DeleteMapping
   public ResponseEntity<List<Transacao>> clear() {
     this.transacaoService.clearTransacoes();

@@ -1,11 +1,22 @@
 package com.piggy.bank.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /** Aggregated statistics for transactions. */
 public class Estatistica {
+  @Schema(description = "Number of transactions in the last 60 seconds", example = "5")
   private long count;
+
+  @Schema(description = "Total sum of transaction values", example = "543.21")
   private double sum;
+
+  @Schema(description = "Average transaction value", example = "108.64")
   private double avg;
+
+  @Schema(description = "Minimum transaction value", example = "10.00")
   private double min;
+
+  @Schema(description = "Maximum transaction value", example = "200.00")
   private double max;
 
   /**
