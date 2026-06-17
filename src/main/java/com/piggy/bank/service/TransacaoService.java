@@ -8,12 +8,16 @@ import java.util.DoubleSummaryStatistics;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /** Service to handle transaction related operations. */
 @Service
 public class TransacaoService {
   private static final Logger log = LoggerFactory.getLogger(TransacaoService.class);
+
+  @Value("${app.estatistica.window-seconds:60}")
+  private int windowSeconds = 60;
 
   private final List<Transacao> transacoes = new ArrayList<>();
 
@@ -43,7 +47,7 @@ public class TransacaoService {
    * @return aggregated statistics
    */
   public Estatistica getEstatistica() {
-    OffsetDateTime cutoff = OffsetDateTime.now().minusSeconds(60);
+    OffsetDateTime cutoff = OffsetDateTime.now().minusSeconds(windowSeconds);
 
     DoubleSummaryStatistics stats = transacoes.stream()
         .filter(t -> t.getDataHora().isAfter(cutoff))

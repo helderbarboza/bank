@@ -53,18 +53,18 @@ graph TD
     TC -->|"@Valid"| Srv
     EC --> Srv
     Srv -->|reads/writes| T
-    Srv -->|computes 60s window| E
+    Srv -->|computes N-second window| E
     TC -.->|validation error| GEH
     EC -.->|unexpected error| GEH
 ```
 
 ### Endpoints
 
-| Method   | Path           | Description                | Status        |
-| -------- | -------------- | -------------------------- | ------------- |
-| `POST`   | `/transacao`   | Create a new transaction   | `201 Created` |
-| `DELETE` | `/transacao`   | Clear all transactions     | `200 OK`      |
-| `GET`    | `/estatistica` | Get 60s rolling statistics | `200 OK`      |
+| Method   | Path           | Description                                 | Status        |
+| -------- | -------------- | ------------------------------------------- | ------------- |
+| `POST`   | `/transacao`   | Create a new transaction                    | `201 Created` |
+| `DELETE` | `/transacao`   | Clear all transactions                      | `200 OK`      |
+| `GET`    | `/estatistica` | Get rolling statistics (default 60s window) | `200 OK`      |
 
 ### API Documentation
 
@@ -102,9 +102,10 @@ The API starts at `http://localhost:8080`.
 ## Key Features
 
 - **Transaction Management** — Create and clear financial transactions via REST
-- **60-Second Rolling Statistics** — On-the-fly computation of count, sum, average, min, max using `DoubleSummaryStatistics`
+- **Configurable Rolling Statistics** — On-the-fly computation of count, sum, average, min, max using `DoubleSummaryStatistics` over a configurable time window (default 60s)
 - **Declarative Validation** — Jakarta Bean Validation (`@NotNull`, `@DecimalMin`, `@PastOrPresent`) on `Transacao` fields
 - **Standardized Error Responses** — RFC 7807 `ProblemDetail` for validation (422), bad request (400), and server errors (500)
+- **Externalized Configuration** — Statistics window adjustable via `app.estatistica.window-seconds`
 - **In-Memory Ephemeral Storage** — No database; data persists only during runtime
 - **API Documentation** — Swagger UI via SpringDoc OpenAPI 2.8.6
 - **Hot Reload** — Spring DevTools with automatic restart and LiveReload
@@ -129,6 +130,20 @@ Transactions are validated at the controller level via `@Valid`:
 | `dataHora`   | Must not be `null`        | `422`      |
 | `dataHora`   | Must not be in the future | `422`      |
 | Request body | Must be readable JSON     | `400`      |
+
+## Configuration
+
+The statistics window is configurable via `application.properties` or an environment variable:
+
+| Property                         | Default | Description                                     |
+| -------------------------------- | ------- | ----------------------------------------------- |
+| `app.estatistica.window-seconds` | `60`    | Time window (in seconds) for rolling statistics |
+
+```bash
+# Override via environment variable
+export APP_ESTATISTICA_WINDOW_SECONDS=120
+./gradlew bootRun
+```
 
 ## Coding Standards
 
