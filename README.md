@@ -7,6 +7,8 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](https://www.apache.org/licenses/LICENSE-2.0)
 
 > RESTful API for managing financial transactions with real-time sliding window statistics.
+>
+> This project is an implementation of the [Itaú Unibanco Programming Challenge](https://github.com/rafaellins-itau/desafio-itau-vaga-99-junior).
 
 ## Technology Stack
 
